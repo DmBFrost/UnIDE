@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace UnIDE.App;
+namespace UnIDE;
 
 class Program
 {

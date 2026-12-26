@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace UnIDE.App;
+namespace UnIDE;
 
 public partial class MainWindow : Window
 {

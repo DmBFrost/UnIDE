@@ -1,5 +1,3 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/UnIDE.App/UnIDE.App.csproj" />
-  </Folder>
+  <Project Path="UnIDE.csproj" />
 </Solution>
