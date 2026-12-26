@@ -1,9 +1,112 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:ae="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+        xmlns:lsp="clr-namespace:UnIDE.Lsp"
         x:Class="UnIDE.MainWindow"
-        Title="UnIDE">
-    Welcome to Avalonia!
+        Title="UnIDE"
+        Width="1120"
+        Height="680"
+        MinWidth="640"
+        MinHeight="360">
+    <DockPanel LastChildFill="True">
+        <!-- Top Toolbar -->
+        <Border DockPanel.Dock="Top"
+                Padding="8"
+                BorderThickness="0,0,0,1"
+                BorderBrush="#333333">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Open Folder..." Click="OnOpenFolderClick" />
+                <Rectangle Width="1" Fill="#444444" Margin="4,2" />
+                <Button Content="New" Click="OnNewClick" HotKey="Meta+N" />
+                <Button Content="Open File..." Click="OnOpenClick" HotKey="Meta+O" />
+                <Button Content="Save" Click="OnSaveClick" HotKey="Meta+S" />
+                <Button Content="Save As..." Click="OnSaveAsClick" HotKey="Meta+Shift+S" />
+            </StackPanel>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border DockPanel.Dock="Bottom"
+                Padding="8,4"
+                BorderThickness="0,1,0,0"
+                BorderBrush="#333333">
+            <DockPanel>
+                <TextBlock x:Name="StatusText"
+                           Text="Ready"
+                           DockPanel.Dock="Left" />
+                <TextBlock x:Name="MetricsText"
+                           Text="Ln 1, Col 1 | Lines: 1"
+                           HorizontalAlignment="Right" />
+            </DockPanel>
+        </Border>
+
+        <!-- Main Workspace: Explorer | Splitter | (Editor / Problems) -->
+        <Grid ColumnDefinitions="240, 4, *">
+            <!-- Solution Explorer Sidebar -->
+            <Border Grid.Column="0"
+                    BorderThickness="0,0,1,0"
+                    BorderBrush="#333333">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top"
+                            Padding="10,6"
+                            BorderThickness="0,0,0,1"
+                            BorderBrush="#333333">
+                        <TextBlock x:Name="ExplorerHeader"
+                                   Text="EXPLORER"
+                                   FontWeight="SemiBold"
+                                   FontSize="12"
+                                   Opacity="0.8" />
+                    </Border>
+                    <TreeView x:Name="SolutionTree"
+                              SelectionChanged="OnTreeSelectionChanged" />
+                </DockPanel>
+            </Border>
+
+            <!-- Vertical Splitter -->
+            <GridSplitter Grid.Column="1"
+                          ResizeDirection="Columns"
+                          Background="#2B2B2B" />
+
+            <!-- Editor + Problems Split -->
+            <Grid Grid.Column="2" RowDefinitions="*, 4, 150">
+                <ae:TextEditor Grid.Row="0"
+                               x:Name="Editor"
+                               ShowLineNumbers="True"
+                               FontFamily="Menlo, Monaco, Consolas, monospace"
+                               FontSize="14"
+                               HorizontalScrollBarVisibility="Auto"
+                               VerticalScrollBarVisibility="Auto"
+                               WordWrap="False" />
+
+                <GridSplitter Grid.Row="1"
+                              ResizeDirection="Rows"
+                              Background="#2B2B2B" />
+
+                <Border Grid.Row="2"
+                        BorderThickness="0,1,0,0"
+                        BorderBrush="#333333">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top"
+                                   Text="PROBLEMS"
+                                   Padding="10,5"
+                                   FontWeight="SemiBold"
+                                   FontSize="12"
+                                   Opacity="0.8" />
+                        <ListBox x:Name="ProblemsList"
+                                 SelectionChanged="OnProblemSelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="lsp:DiagnosticItem">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{Binding SeverityLabel}" FontWeight="SemiBold" Width="64" />
+                                        <TextBlock Text="{Binding Code}" Opacity="0.7" Width="68" />
+                                        <TextBlock Text="{Binding LocationText}" Opacity="0.8" Width="180" />
+                                        <TextBlock Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </DockPanel>
 </Window>
